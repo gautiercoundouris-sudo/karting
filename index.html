@@ -362,10 +362,10 @@ function buildTrack(t){
   const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));cg.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));cg.setIndex(idx);cg.computeVertexNormals();
   const tl=[],nT=t.veg==='rock'?1400:t.veg==='provence'?2400:3600;for(let k=0;k<nT;k++){const i=Math.floor(r()*N),sd=r()<0.5?-1:1,d=r()<0.55?lerp(t.runoff?HW+3.9:HW+KB+0.4,WALL-0.5,r()):lerp(WALL+1,WALL+45,r());const x=cx[i]+nx[i]*d*sd,z=cz[i]+nz[i]*d*sd;if(lake&&Math.hypot(x-lake.x,z-lake.z)<lake.r)continue;if(!far(x,z,t.runoff?HW+3.9:HW+KB+0.5))continue;tl.push([x,z,0.6+r()*0.9,r()*TAU])}
   const tf=inst(cg,tm,tl,(o,s)=>{o.position.set(s[0],-0.02,s[1]);o.scale.set(s[2],s[2]*(0.8+r()*0.6),s[2]);o.rotation.y=s[3]},true);tf.castShadow=false}
- {const brands=[['KART CLUB','#e10600','#ffffff'],['VIRAGE FM','#111111','#ffd400'],['AUTO EASY','#0a3d91','#ffffff'],['AUTO EASY','#ff5a00','#ffffff'],['PADDOCK 8','#2fc6bb','#0b0b0c']];
-  brands.forEach((b,bi)=>{const bt2=toTex(cnv(256,48,(g,w,h)=>{g.fillStyle=b[1];g.fillRect(0,0,w,h);g.fillStyle=b[2];g.font='800 34px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(b[0],w/2,26)}),true);bt2.wrapS=bt2.wrapT=THREE.ClampToEdgeWrapping;
-   const list=[];for(let i=bi*7;i<N;i+=35){if(kerb[i])continue;const sd=((i/35)|0)%2?1:-1,d=sd*(WALL+0.3);list.push([cx[i]+nx[i]*d,cz[i]+nz[i]*d,Math.atan2(-sd*nx[i],-sd*nz[i])])}
-   if(!list.length)return;const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(5,0.9),new THREE.MeshStandardMaterial({map:bt2,roughness:0.6}),list.length),o=new THREE.Object3D();
+ {const brands=[['AE'],['KART CLUB','#e10600','#ffffff'],['AE'],['VIRAGE FM','#111111','#ffd400'],['AE'],['PADDOCK 8','#2fc6bb','#0b0b0c']];
+  brands.forEach((b,bi)=>{const bt2=b[0]==='AE'?aeTex(512,96):toTex(cnv(256,48,(g,w,h)=>{g.fillStyle=b[1];g.fillRect(0,0,w,h);g.fillStyle=b[2];g.font='800 34px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(b[0],w/2,26)}),true);bt2.wrapS=bt2.wrapT=THREE.ClampToEdgeWrapping;
+   const list=[];for(let i=bi*7;i<N;i+=42){if(kerb[i])continue;const sd=((i/42)|0)%2?1:-1,d=sd*(WALL+0.3);list.push([cx[i]+nx[i]*d,cz[i]+nz[i]*d,Math.atan2(-sd*nx[i],-sd*nz[i])])}
+   if(!list.length)return;const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(b[0]==='AE'?6:5,b[0]==='AE'?1.15:0.9),new THREE.MeshStandardMaterial({map:bt2,roughness:0.6}),list.length),o=new THREE.Object3D();
    list.forEach((q,k)=>{o.position.set(q[0],1.4,q[1]);o.rotation.set(0,q[2],0);o.updateMatrix();m.setMatrixAt(k,o.matrix)});m.castShadow=true;world.add(m)});
   const ts=[];for(let i=0;i<N;i+=3){if(!kerb[i])continue;for(const sd of [1,-1]){const d=sd*(WALL+0.55);for(let h=0;h<3;h++)ts.push([cx[i]+nx[i]*d,cz[i]+nz[i]*d,h,(i/3+h)%3])}}
   if(ts.length){const tm2=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32,0.32,0.25,14),new THREE.MeshStandardMaterial({roughness:0.9}),ts.length),o=new THREE.Object3D(),c=new THREE.Color(),tc=[0xf2f2f2,0xd12a1e,0x161616];
@@ -377,9 +377,13 @@ function buildTrack(t){
 /* ---------------- Kart ---------------- */
 function livery(col){const c=new THREE.Color(col),hex='#'+c.getHexString();const t=toTex(cnv(256,256,(g,w,h)=>{g.fillStyle=hex;g.fillRect(0,0,w,h);const r=mul(17),cs=['#0b0b0c','#ff5a2c','#ffffff','#0b0b0c','#0b0b0c'];
  for(let i=0;i<90;i++){g.fillStyle=cs[i%5];g.globalAlpha=0.9;const x=r()*w*1.4-w*0.2,y=r()*h,l=50+r()*140,wd=2+r()*7,a=-1.05+(r()-0.5)*0.35;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.lineTo(x+Math.cos(a)*l+wd,y+Math.sin(a)*l+wd*0.5);g.lineTo(x+wd*1.6,y+wd*0.2);g.closePath();g.fill()}g.globalAlpha=1}),true);t.repeat.set(2.2,2.2);return t}
-function aeTex(w,h){return toTex(cnv(w,h,(g)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);const bx=h*1.1;g.fillStyle='#0a3d91';g.fillRect(0,0,bx,h);g.fillStyle='#ffffff';g.font='900 '+(h*0.6|0)+'px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('AE',bx/2,h*0.54);
- let fs=h*0.7;g.textAlign='left';const f=()=>g.font='italic 900 '+(fs|0)+'px "Barlow Condensed",sans-serif';f();const room=w-bx-h*0.3;let tw=g.measureText('AUTO EASY').width;if(tw>room){fs*=room/tw;f();tw=g.measureText('AUTO EASY').width}
- let x=bx+(w-bx-tw)/2;g.fillStyle='#0a3d91';g.fillText('AUTO ',x,h*0.54);x+=g.measureText('AUTO ').width;g.fillStyle='#ff5a00';g.fillText('EASY',x,h*0.54)}),true)}
+function aeTex(w,h){return toTex(cnv(w,h,(g)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);const G='#8cc21a',K='#1b1e24';
+ g.fillStyle=K;g.fillRect(0,0,w,h*0.05);g.fillRect(0,h*0.95,w,h*0.05);
+ let fs=h*0.72;const f=()=>g.font='700 '+(fs|0)+'px "Helvetica Neue",Arial,sans-serif';f();g.textBaseline='alphabetic';g.textAlign='left';
+ const room=w*0.8;let tw=g.measureText('autoeasy').width;if(tw>room){fs*=room/tw;f();tw=g.measureText('autoeasy').width}
+ const by=h*0.7,fr=fs*0.3;let x=(w-tw-fr*2.2)/2;g.fillStyle=K;g.fillText('auto',x,by);const xa=x+g.measureText('auto').width;g.fillStyle=G;g.fillText('easy',xa,by);const xe=xa+g.measureText('easy').width;
+ g.strokeStyle=G;g.lineCap='round';g.lineWidth=fs*0.09;g.beginPath();g.moveTo(xe-fs*0.45,h*0.93);g.quadraticCurveTo(xe-fs*0.15,h*0.2,xe+fs*0.75,h*0.12);g.stroke();
+ const cxr=xe+fr*1.05,cyr=by-fs*0.12;g.fillStyle=K;g.beginPath();g.arc(cxr,cyr,fr,0,TAU);g.fill();g.fillStyle='#fff';g.font='700 '+(fr*1.15|0)+'px "Helvetica Neue",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('.fr',cxr,cyr+fr*0.05)}),true)}
 function plateTex(){return toTex(cnv(128,128,(g)=>{g.fillStyle='#ffd400';g.beginPath();g.arc(64,64,62,0,TAU);g.fill();g.fillStyle='#111';g.font='800 72px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('8',64,70)}),true)}
 function mergeStatic(root,skip){if(!THREE.BufferGeometryUtils)return;root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),by=new Map(),rm=[];
  root.traverse(o=>{if(!o.isMesh||o.userData.dyn)return;let q=o;while(q&&q!==root){if(skip.includes(q))return;q=q.parent}const m=o.material;if(Array.isArray(m))return;
