@@ -167,7 +167,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const TRACKS=[
  {id:'ricard',name:'Paul Ricard Karting',tag:'Le Castellet · 964 m · sec',desc:"Inspiré du karting du Paul Ricard au Castellet : 964 m dans le sens horaire, dégagements rayés bleu ciel et gris, vibreurs rose et blanc, ralentisseurs jaunes, blocs rouge et blanc, herbe sèche et buissons sous le soleil de Provence.",pink:true,scale:1.086,grip:1.03,runoff:true,tecpro:true,
   pts:[[-60,0],[80,0],[112,8],[118,38],[95,52],[50,48],[25,62],[32,92],[75,98],[118,108],[132,138],[112,165],[72,156],[42,132],[8,150],[-30,142],[-58,112],[-48,82],[-82,62],[-112,42],[-102,10]],
-  sky:[0x2b68bd,0xdbe7ef],fog:[0xd4e0e8,160,1700],cloud:0.1,hmax:170,sun:[0xfff3dc,2.3,[0.4,0.75,-0.45]],hemi:[0xcfe0ff,0x6b6440,0.8],ground:['#857a52','#8f8459','#76703f'],veg:'provence',far:0x9c9a8a},
+  sky:[0x2b68bd,0xdbe7ef],fog:[0xd4e0e8,160,1700],cloud:0.1,hmax:170,sun:[0xfff3dc,2.3,[0.4,0.75,-0.45]],hemi:[0xcfe0ff,0x6b6440,0.8],ground:['#857a52','#8f8459','#76703f'],veg:'provence',far:0x56613f},
  {id:'pins',name:'Circuit des Pins',tag:'Sec · adhérence élevée',desc:'Forêt de pins sous le soleil. Rapide et fluide, deux épingles serrées.',scale:1.25,grip:1,
   pts:[[0,0],[120,0],[165,15],[175,55],[145,80],[100,75],[80,100],[95,140],[60,170],[10,160],[-20,120],[-5,90],[-40,70],[-90,85],[-120,60],[-110,20],[-70,0]],
   sky:[0x3f7fc4,0xd4e6f2],fog:[0xc9dcea,120,1500],cloud:0.38,hmax:300,snow:true,sun:[0xfff0d0,2.1,[0.45,0.8,0.35]],hemi:[0xbfd8ff,0x4a5a2a,0.75],ground:['#4b7a2c','#5b8a35','#3e6a25'],veg:'pine',far:0x5d7684},
@@ -888,6 +888,7 @@ function update(dt){
    const lt=clock-race.lapStart;while(ghostRec.length/3<=lt*20)ghostRec.push(+K.x.toFixed(2),+K.z.toFixed(2),+K.yaw.toFixed(3));
   }
   race.pi=i;
+  {const v2=Math.hypot(K.vx,K.vy);if(v2>4&&!(arcade&&false)){if(K.surf===1&&fr%5===0)vib(14);else if(K.surf===2&&fr%9===0)vib(9)}}
   // sens
   const fwd=(K.vx*Math.sin(K.yaw)+K.vy*Math.cos(K.yaw))*T.tx[i]+(K.vx*Math.cos(K.yaw)-K.vy*Math.sin(K.yaw))*T.tz[i];
   race.stuck=((K.surf===2||race.wrong>0.5)&&Math.hypot(K.vx,K.vy)<1.5)?(race.stuck||0)+dt:0;if(race.stuck>2.5){race.stuck=0;placeAt(K.idx);flash('Kart replacé automatiquement',1.5)}
