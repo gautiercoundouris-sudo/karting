@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#0b0c0e">
 <link rel="icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Karting">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
@@ -794,7 +798,7 @@ function startRace(){
  setTimeout(step,600);
 }
 function goFull(){bigMode();try{const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
- if(!rq)throw 0;const pr=rq.call(d,{navigationUI:'hide'});if(pr&&pr.then)pr.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
+ if(!rq){if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone)flash('Sur iPhone : bouton Partager ⬆️ puis « Sur l\'écran d\'accueil »',5);throw 0}const pr=rq.call(d,{navigationUI:'hide'});if(pr&&pr.then)pr.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 function bigMode(){const on=document.body.classList.toggle('big');store.set('traj_big',on);flash(on?'Grand écran : affichage épuré':'Affichage normal',1.5);setTimeout(resize,50)}
 if(store.get('traj_big'))document.body.classList.add('big');
 document.querySelectorAll('.fsb').forEach(b=>b.addEventListener('click',goFull));
